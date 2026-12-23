@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { asset } from "@/lib/asset";
 import { cueAt, pauseOthers } from "@/lib/audio";
 import type { Cue } from "@/lib/games";
 import { MicIcon, PlayIcon, StopIcon } from "./Icons";
@@ -53,7 +54,7 @@ export function LanternDemo() {
           graph.current = { ctx, analyser };
         }
         void graph.current.ctx.resume();
-        audio.src = `/audio/${clip}.mp3`;
+        audio.src = asset(`/audio/${clip}.mp3`);
         await audio.play();
       } catch (err) {
         // Pressing Stop while the clip loads aborts play(); that isn't a failure.
@@ -113,8 +114,8 @@ export function LanternDemo() {
   return (
     <div className="lantern-room">
       <div className="lantern" ref={lanternRef} aria-hidden="true">
-        <Image src="/art/lantern.webp" alt="" fill sizes="(max-width: 860px) 92vw, 760px" />
-        <Image className="lantern-glow" src="/art/lantern.webp" alt="" fill sizes="(max-width: 860px) 92vw, 760px" />
+        <Image src={asset("/art/lantern.webp")} alt="" fill sizes="(max-width: 860px) 92vw, 760px" />
+        <Image className="lantern-glow" src={asset("/art/lantern.webp")} alt="" fill sizes="(max-width: 860px) 92vw, 760px" />
       </div>
 
       <div className="lantern-copy">

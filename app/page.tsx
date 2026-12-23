@@ -2,6 +2,7 @@ import Image from "next/image";
 import { LanternDemo } from "@/components/LanternDemo";
 import { Sample } from "@/components/Sample";
 import { StoreBadges } from "@/components/StoreBadges";
+import { asset } from "@/lib/asset";
 import { LIBRARY, RYFT, SPORKS, type Game } from "@/lib/games";
 import { RYFT_LINKS } from "@/lib/links";
 
@@ -44,7 +45,7 @@ function GameFeature({ game }: { game: Game }) {
   return (
     <article className={`feature ${game.id}`} id={game.id} aria-labelledby={`${game.id}-title`}>
       <div className="feature-scene" aria-hidden="true">
-        <Image src={game.scene} alt="" fill sizes="(max-width: 860px) 100vw, 50vw" />
+        <Image src={asset(game.scene)} alt="" fill sizes="(max-width: 860px) 100vw, 50vw" />
       </div>
       <div className="feature-copy">
         <h3 id={`${game.id}-title`}>
@@ -113,7 +114,7 @@ export default function Page() {
                 <a href={`#${game.id}`}>
                   <span className="poster">
                     <Image
-                      src={game.poster}
+                      src={asset(game.poster)}
                       alt=""
                       fill
                       preload
@@ -181,7 +182,7 @@ export default function Page() {
         <section className="finale" id="get" aria-labelledby="get-title">
           <Image
             className="finale-art"
-            src="/art/archway.webp"
+            src={asset("/art/archway.webp")}
             alt=""
             width={1024}
             height={1536}

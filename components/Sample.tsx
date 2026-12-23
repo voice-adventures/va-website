@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { asset } from "@/lib/asset";
 import { cueAt, pauseOthers } from "@/lib/audio";
 import type { Game } from "@/lib/games";
 import { PlayIcon, StopIcon } from "./Icons";
@@ -40,7 +41,7 @@ export function Sample({ label, src, cues }: Game["sample"]) {
       <p className="caption">{caption}</p>
       <audio
         ref={audioRef}
-        src={src}
+        src={asset(src)}
         preload="none"
         onTimeUpdate={(e) => {
           if (!e.currentTarget.paused) {
