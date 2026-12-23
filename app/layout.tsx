@@ -4,7 +4,7 @@ import {
   Atkinson_Hyperlegible_Next,
   Hepta_Slab,
 } from "next/font/google";
-import { APP_STORE_ID } from "@/lib/links";
+import { APP_PUBLISHED, APP_STORE_ID } from "@/lib/links";
 import "./globals.css";
 
 const display = Hepta_Slab({ subsets: ["latin"], variable: "--font-display" });
@@ -21,7 +21,10 @@ const mono = Atkinson_Hyperlegible_Mono({
 
 const title = "Voice Adventures: adventure games you play out loud";
 const description =
-  "A library of adventure games you play by listening and talking. Explore the Spork trilogy and RYFT, and try it for free on iPhone and Android.";
+  "A library of adventure games you play by listening and talking. Explore the Spork trilogy and RYFT. " +
+  (APP_PUBLISHED
+    ? "Try it for free on iPhone and Android."
+    : "Coming soon to iPhone and Android.");
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -31,7 +34,8 @@ export const metadata: Metadata = {
   description,
   openGraph: { title, description, type: "website", siteName: "Voice Adventures" },
   twitter: { card: "summary_large_image", title, description },
-  itunes: { appId: APP_STORE_ID },
+  // Safari's "open in the App Store" banner
+  itunes: APP_PUBLISHED ? { appId: APP_STORE_ID } : undefined,
 };
 
 export const viewport: Viewport = {

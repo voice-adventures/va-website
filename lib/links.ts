@@ -1,3 +1,9 @@
+/**
+ * Set this to true once the app is live in both stores. Until then the page says
+ * "Coming soon" instead of linking to listings that don't exist yet.
+ */
+export const APP_PUBLISHED = false;
+
 /** Store listings. Change these here and every button on the page follows. */
 export const APP_STORE_ID = "6755894797";
 

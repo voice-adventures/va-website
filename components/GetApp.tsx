@@ -1,10 +1,20 @@
 import { asset } from "@/lib/asset";
-import { APP_LINKS } from "@/lib/links";
+import { APP_LINKS, APP_PUBLISHED } from "@/lib/links";
 
 /* The badge files are the official Apple and Google artwork, so they stay unaltered. */
-export function StoreBadges() {
+export function GetApp({ label }: { label?: string }) {
+  if (!APP_PUBLISHED) {
+    return (
+      <p className="soon">
+        <strong>Coming soon</strong> to the App Store and Google Play
+      </p>
+    );
+  }
+
   return (
-    <div className="badges">
+    <>
+      {label && <p className="cta-label">{label}</p>}
+      <div className="badges">
       <a href={APP_LINKS.ios}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -23,6 +33,7 @@ export function StoreBadges() {
           height={50}
         />
       </a>
-    </div>
+      </div>
+    </>
   );
 }

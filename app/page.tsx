@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { LanternDemo } from "@/components/LanternDemo";
 import { Sample } from "@/components/Sample";
-import { StoreBadges } from "@/components/StoreBadges";
+import { GetApp } from "@/components/GetApp";
 import { asset } from "@/lib/asset";
 import { LIBRARY, RYFT, SPORKS, type Game } from "@/lib/games";
-import { RYFT_LINKS } from "@/lib/links";
+import { APP_PUBLISHED, RYFT_LINKS } from "@/lib/links";
 
 const COMMANDS = [
   {
@@ -60,14 +60,14 @@ function GameFeature({ game }: { game: Game }) {
             </div>
           ))}
         </dl>
-        {game.trial && (
+        {game.trial && APP_PUBLISHED && (
           <a className="feature-link" href="#get">
             Try {game.title} for free
           </a>
         )}
         {game.separateApp && (
           <p className="feature-stores">
-            RYFT is its own app. Get it on the{" "}
+            RYFT is its own app, and it’s out now. Get it on the{" "}
             <a href={RYFT_LINKS.ios}>App Store</a> or{" "}
             <a href={RYFT_LINKS.android}>Google Play</a>.
           </p>
@@ -88,9 +88,11 @@ export default function Page() {
         <p className="wordmark">
           <span>Voice</span> Adventures
         </p>
-        <a className="masthead-link" href="#get">
-          Get the app
-        </a>
+        {APP_PUBLISHED && (
+          <a className="masthead-link" href="#get">
+            Get the app
+          </a>
+        )}
       </header>
 
       <main id="main">
@@ -104,8 +106,7 @@ export default function Page() {
                 Voice Adventures is a library of games you play out loud. Listen,
                 say what you want to do, and hear what happens next.
               </p>
-              <p className="cta-label">Try it for free</p>
-              <StoreBadges />
+              <GetApp label="Try it for free" />
             </div>
           </div>
           <ul className="shelf">
@@ -191,10 +192,12 @@ export default function Page() {
           <div className="finale-copy">
             <h2 id="get-title">The first steps are free</h2>
             <p>
-              Download the app and try Spork I. Buy it if you want to keep going.
+              {APP_PUBLISHED
+                ? "Download the app and try Spork I. Buy it if you want to keep going."
+                : "Spork I comes with a free trial, so you can play before you buy."}
             </p>
           </div>
-          <StoreBadges />
+          <GetApp />
         </section>
       </main>
 
