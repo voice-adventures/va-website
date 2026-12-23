@@ -129,7 +129,7 @@ export function LanternDemo() {
         <div className="demo">
           {phase === "idle" && (
             <button ref={nextButtonRef} className="talk" onClick={() => play("opening")}>
-              <PlayIcon /> Hear how Spork I begins
+              <PlayIcon /> Play the first turn
             </button>
           )}
           {playing && (

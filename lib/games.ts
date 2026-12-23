@@ -9,7 +9,7 @@ export type Game = {
   scene: string;
   blurb: string;
   facts: [label: string, value: string][];
-  /** Caption times are seconds into the clip in /public/audio. */
+  /** Caption times are seconds into the clip. Keep clips to the first room or an introduction, so nothing is spoiled. */
   sample: { label: string; src: string; cues: Cue[] };
   trial?: boolean;
   separateApp?: boolean;
@@ -30,14 +30,14 @@ export const SPORKS: Game[] = [
       ["Narration", "AI voice"],
     ],
     sample: {
-      label: "Hear what’s in the cellar",
-      src: "/audio/spork1.mp3",
+      label: "Arrive at the white house",
+      src: "/audio/opening.mp3",
       cues: [
-        { at: 0, text: "The trap door crashes shut, and you hear someone barring it." },
         {
-          at: 5.1,
-          text: "A nasty-looking troll, brandishing a bloody axe, blocks all passages out of the room.",
+          at: 0,
+          text: "You are standing in an open field west of a white house, with a boarded front door.",
         },
+        { at: 6.8, text: "There is a small mailbox here." },
       ],
     },
     trial: true,
@@ -56,15 +56,15 @@ export const SPORKS: Game[] = [
       ["Narration", "AI voice"],
     ],
     sample: {
-      label: "Hear the Wizard at work",
+      label: "Step inside the barrow",
       src: "/audio/spork2.mp3",
       cues: [
         {
           at: 0,
-          text: "“Hmm...” The Wizard mutters something, then waves his wand over the bomb.",
+          text: "You are inside an ancient barrow hidden deep within a dark forest.",
         },
-        { at: 6.5, text: "It transforms into a bouquet of flowers." },
-        { at: 10.1, text: "Both Wizard and flowers disappear." },
+        { at: 5.6, text: "The barrow opens into a narrow tunnel at its southern end." },
+        { at: 9.5, text: "You can see a faint glow at the far end." },
       ],
     },
   },
@@ -82,17 +82,18 @@ export const SPORKS: Game[] = [
       ["Narration", "AI voice"],
     ],
     sample: {
-      label: "Hear how it begins",
+      label: "Stand at the endless stair",
       src: "/audio/spork3.mp3",
       cues: [
         {
           at: 0,
-          text: "As in a dream, you see yourself tumbling down a great, dark staircase.",
+          text: "You are at the bottom of a seemingly endless stair, winding its way upward beyond your vision.",
         },
         {
-          at: 6.5,
-          text: "All about you are shadowy images of struggles against fierce opponents and diabolical traps.",
+          at: 7.9,
+          text: "An eerie light, coming from all around you, casts strange shadows on the walls.",
         },
+        { at: 14.7, text: "To the south is a dark and winding trail." },
       ],
     },
   },
