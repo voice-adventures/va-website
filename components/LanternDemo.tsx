@@ -2,13 +2,15 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { StoreBadges } from "./StoreBadges";
+import { cueAt, pauseOthers } from "@/lib/audio";
+import type { Cue } from "@/lib/games";
+import { MicIcon, PlayIcon, StopIcon } from "./Icons";
 
 type Phase = "idle" | "opening" | "turn" | "mailbox" | "done" | "error";
 type Clip = "opening" | "mailbox";
 
 /** Caption cues, in seconds, matching the narration in /public/audio. */
-const CUES: Record<Clip, { at: number; text: string }[]> = {
+const CUES: Record<Clip, Cue[]> = {
   opening: [
     {
       at: 0,
@@ -19,7 +21,7 @@ const CUES: Record<Clip, { at: number; text: string }[]> = {
   mailbox: [{ at: 0, text: "Opening the small mailbox reveals a leaflet." }],
 };
 
-export function Hero() {
+export function LanternDemo() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [caption, setCaption] = useState("");
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -38,6 +40,7 @@ export function Hero() {
     async (clip: Clip) => {
       const audio = audioRef.current;
       if (!audio) return;
+      pauseOthers(audio);
       go(clip);
       setCaption(CUES[clip][0].text);
       try {
@@ -100,28 +103,28 @@ export function Hero() {
       mounted.current = true;
       return;
     }
-    nextButtonRef.current?.focus({ preventScroll: true });
+    if (!document.activeElement || document.activeElement === document.body) {
+      nextButtonRef.current?.focus({ preventScroll: true });
+    }
   }, [phase]);
 
   useEffect(() => () => void graph.current?.ctx.close(), []);
 
   return (
-    <section className="hero">
+    <div className="lantern-room">
       <div className="lantern" ref={lanternRef} aria-hidden="true">
-        <Image src="/art/lantern.webp" alt="" fill preload sizes="(max-width: 860px) 92vw, 1000px" />
-        <Image className="lantern-glow" src="/art/lantern.webp" alt="" fill loading="eager" sizes="(max-width: 860px) 92vw, 1000px" />
+        <Image src="/art/lantern.webp" alt="" fill sizes="(max-width: 860px) 92vw, 760px" />
+        <Image className="lantern-glow" src="/art/lantern.webp" alt="" fill sizes="(max-width: 860px) 92vw, 760px" />
       </div>
 
-      <div className="hero-copy">
-        <h1>
+      <div className="lantern-copy">
+        <h2 id="voice-title">
           It’s dark down here. <span>Say something.</span>
-        </h1>
+        </h2>
         <p className="lede">
-          Voice Adventures is a collection of games you play out loud. Listen to
-          the story, say what you want to do, and hear what happens next.
+          Your voice is the controller. Listen to the story, say what you want to
+          do, and hear what happens next. Go on, take the first turn.
         </p>
-        <p className="cta-label">Try it for free</p>
-        <StoreBadges />
 
         <div className="demo">
           {phase === "idle" && (
@@ -176,28 +179,17 @@ export function Hero() {
           const clip = phaseRef.current;
           if (clip !== "opening" && clip !== "mailbox") return;
           const now = e.currentTarget.currentTime;
-          const cue = CUES[clip].findLast((c) => now >= c.at);
-          if (cue) setCaption(cue.text);
+          setCaption(cueAt(CUES[clip], now));
+        }}
+        onPause={(e) => {
+          // Another clip on the page took over.
+          const clip = phaseRef.current;
+          if (!e.currentTarget.ended && (clip === "opening" || clip === "mailbox")) {
+            go("idle");
+          }
         }}
         onEnded={() => go(phaseRef.current === "opening" ? "turn" : "done")}
       />
-    </section>
+    </div>
   );
 }
-
-const PlayIcon = () => (
-  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
-    <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z" />
-  </svg>
-);
-const StopIcon = () => (
-  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
-    <rect x="5" y="5" width="14" height="14" rx="2" />
-  </svg>
-);
-const MicIcon = () => (
-  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-    <rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor" />
-    <path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22" />
-  </svg>
-);

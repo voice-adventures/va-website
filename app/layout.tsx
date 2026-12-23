@@ -21,7 +21,7 @@ const mono = Atkinson_Hyperlegible_Mono({
 
 const title = "Voice Adventures: adventure games you play out loud";
 const description =
-  "Listen to the story, say what you want to do, and hear what happens next. Try the Spork trilogy for free on iPhone and Android.";
+  "A library of adventure games you play by listening and talking. Explore the Spork trilogy and RYFT, and try it for free on iPhone and Android.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(

@@ -1,6 +1,8 @@
 import Image from "next/image";
-import { Hero } from "@/components/Hero";
+import { LanternDemo } from "@/components/LanternDemo";
+import { Sample } from "@/components/Sample";
 import { StoreBadges } from "@/components/StoreBadges";
+import { LIBRARY, RYFT, SPORKS, type Game } from "@/lib/games";
 import { RYFT_LINKS } from "@/lib/links";
 
 const COMMANDS = [
@@ -26,34 +28,6 @@ const COMMANDS = [
   },
 ];
 
-const GAMES = [
-  {
-    key: "one",
-    art: "/art/spork1-poster.webp",
-    name: "Spork I",
-    subtitle: "Into the Underground",
-    blurb:
-      "The one that started it all. Hunt for lost treasure in a vast buried empire, and keep your lamp lit.",
-    trial: true,
-  },
-  {
-    key: "two",
-    art: "/art/spork2-poster.webp",
-    name: "Spork II",
-    subtitle: "Wiles of the Wizard",
-    blurb:
-      "Go deeper, where a meddling wizard casts whatever spell comes to mind. Some of them even help.",
-  },
-  {
-    key: "three",
-    art: "/art/spork3-poster.webp",
-    name: "Spork III",
-    subtitle: "Master of the Deep",
-    blurb:
-      "Treasure won’t save you now. Face the trials at the heart of the empire and earn its throne.",
-  },
-];
-
 const COMFORTS = [
   ["Rather type?", "Switch between voice and keyboard whenever the room isn’t yours alone."],
   ["Your pace", "Slow the narrator down, speed them up, replay a line, or skip ahead."],
@@ -61,6 +35,43 @@ const COMFORTS = [
   ["Easy on the eyes", "Larger text and a high-contrast display, for when you do want to look."],
   ["New to this?", "A spoken tutorial teaches you the ropes as you play."],
 ];
+
+function GameFeature({ game }: { game: Game }) {
+  return (
+    <article className={`feature ${game.id}`} id={game.id} aria-labelledby={`${game.id}-title`}>
+      <div className="feature-scene" aria-hidden="true">
+        <Image src={game.scene} alt="" fill sizes="(max-width: 860px) 100vw, 50vw" />
+      </div>
+      <div className="feature-copy">
+        <h3 id={`${game.id}-title`}>
+          {game.title} <span>{game.subtitle}</span>
+        </h3>
+        <p>{game.blurb}</p>
+        <dl>
+          {game.facts.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {game.trial && (
+          <a className="feature-link" href="#get">
+            Try {game.title} for free
+          </a>
+        )}
+        {game.separateApp && (
+          <p className="feature-stores">
+            RYFT is its own app. Get it on the{" "}
+            <a href={RYFT_LINKS.ios}>App Store</a> or{" "}
+            <a href={RYFT_LINKS.android}>Google Play</a>.
+          </p>
+        )}
+        <Sample {...game.sample} />
+      </div>
+    </article>
+  );
+}
 
 export default function Page() {
   return (
@@ -78,10 +89,62 @@ export default function Page() {
       </header>
 
       <main id="main">
-        <Hero />
+        <section className="library" aria-labelledby="library-title">
+          <div className="library-intro">
+            <h1 id="library-title">
+              Pick a story. <span>Talk your way through it.</span>
+            </h1>
+            <div>
+              <p className="lede">
+                Voice Adventures is a library of games you play out loud. Listen,
+                say what you want to do, and hear what happens next.
+              </p>
+              <p className="cta-label">Try it for free</p>
+              <StoreBadges />
+            </div>
+          </div>
+          <ul className="shelf">
+            {LIBRARY.map((game) => (
+              <li key={game.id} className={game.id}>
+                <a href={`#${game.id}`}>
+                  <span className="poster">
+                    <Image
+                      src={game.poster}
+                      alt=""
+                      fill
+                      preload
+                      sizes="(max-width: 760px) 46vw, 300px"
+                    />
+                  </span>
+                  <span className="shelf-title">{game.title}</span>
+                  <span className="shelf-note">{game.subtitle}</span>
+                  {game.trial && <span className="shelf-trial">Free trial</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-        <section className="commands" aria-labelledby="commands-title">
-          <h2 id="commands-title">Your voice is the controller</h2>
+        <section className="trilogy" aria-labelledby="trilogy-title">
+          <div className="trilogy-intro">
+            <h2 id="trilogy-title">The Spork trilogy</h2>
+            <p>
+              The legendary Zork text adventures, rebuilt for your ears with
+              narration, ambience and sound effects. Each one goes deeper than
+              the last. Pay per game, so you only buy the ones you want.
+            </p>
+          </div>
+          {SPORKS.map((game) => (
+            <GameFeature key={game.id} game={game} />
+          ))}
+        </section>
+
+        <section className="original" aria-label="RYFT, an original mystery">
+          <GameFeature game={RYFT} />
+        </section>
+
+        <section className="commands" aria-labelledby="voice-title">
+          <LanternDemo />
           <dl>
             {COMMANDS.map(({ say, then }) => (
               <div key={say}>
@@ -90,43 +153,6 @@ export default function Page() {
               </div>
             ))}
           </dl>
-        </section>
-
-        <section className="games" aria-labelledby="games-title">
-          <div className="games-intro">
-            <h2 id="games-title">Three doors down</h2>
-            <p>
-              The Spork trilogy brings the legendary Zork text adventures to
-              your ears, with narration, ambience and sound effects. Pay per
-              game, so you only buy the ones you want.
-            </p>
-          </div>
-          <div className="doors">
-            {GAMES.map((g) => (
-              <article key={g.key} className={`door door-${g.key}`}>
-                <div className="door-art">
-                  <Image
-                    src={g.art}
-                    alt=""
-                    fill
-                    sizes="(max-width: 760px) 100vw, 34vw"
-                  />
-                </div>
-                <div className="door-copy">
-                  <h3>
-                    {g.name}: {g.subtitle}
-                  </h3>
-                  <p>{g.blurb}</p>
-                  {g.trial && (
-                    <a className="door-link" href="#get">
-                      Try it for free
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="games-note">Spork games are narrated by AI voices.</p>
         </section>
 
         <section className="comforts" aria-labelledby="comforts-title">
@@ -146,28 +172,6 @@ export default function Page() {
               </div>
             ))}
           </dl>
-        </section>
-
-        <section className="ryft" aria-labelledby="ryft-title">
-          <Image
-            src="/art/ryft.webp"
-            alt="RYFT cover art: a man in a trench coat holding a voice recorder in front of a glowing clock face"
-            width={1017}
-            height={1018}
-            sizes="(max-width: 760px) 90vw, 440px"
-          />
-          <div>
-            <h2 id="ryft-title">Also from us: RYFT</h2>
-            <p>
-              A Timely Manor is our original mystery, set in a house that exists
-              outside of time. Question its eccentric residents, played by human
-              voice actors, and work out what happened there.
-            </p>
-            <p className="ryft-links">
-              RYFT is its own app, on the <a href={RYFT_LINKS.ios}>App Store</a>{" "}
-              and <a href={RYFT_LINKS.android}>Google Play</a>.
-            </p>
-          </div>
         </section>
 
         <section className="finale" id="get" aria-labelledby="get-title">
