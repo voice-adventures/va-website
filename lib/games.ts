@@ -23,9 +23,9 @@ export const SPORKS: Game[] = [
     poster: "/art/spork1-poster.webp",
     scene: "/art/spork1-hall.webp",
     blurb:
-      "The one that started it all. Pry open a trap door, light your lamp, and hunt for lost treasure in a vast buried empire. Watch your pockets: there’s a thief about.",
+      "The one that started it all. A quiet white house, an open field and, somewhere below, a vast buried empire full of lost treasure. Finding your way in is up to you.",
     facts: [
-      ["Expect", "Treasure hunting, puzzles, one bad-tempered troll"],
+      ["Expect", "Treasure hunting, tricky puzzles, very dark rooms"],
       ["Adapted from", "Zork: The Great Underground Empire"],
       ["Narration", "AI voice"],
     ],
@@ -49,9 +49,9 @@ export const SPORKS: Game[] = [
     poster: "/art/spork2-poster.webp",
     scene: "/art/spork2-hall.webp",
     blurb:
-      "Go deeper, into a region ruled by an exiled wizard who is losing his grip on his own magic. His spells may help you or ruin your day. Learn to take that power for yourself.",
+      "Go deeper, into a long-hidden region with a mischievous wizard on the loose. His magic is unpredictable. It may help you, or it may ruin your day.",
     facts: [
-      ["Expect", "A dragon, a unicorn, and spells that misfire"],
+      ["Expect", "New places, harder puzzles, meddling magic"],
       ["Adapted from", "Zork II: The Wizard of Frobozz"],
       ["Narration", "AI voice"],
     ],
@@ -75,9 +75,9 @@ export const SPORKS: Game[] = [
     poster: "/art/spork3-poster.webp",
     scene: "/art/spork3-hall.webp",
     blurb:
-      "Treasure and points won’t save you at the bottom of the empire. Here it’s your character on trial, and the enigmatic Dungeon Master is the judge. Prove worthy and take his place.",
+      "Treasure and points won’t help you at the bottom of the empire. Down here, it’s your character and courage being tested. What for? You’ll have to go and find out.",
     facts: [
-      ["Expect", "Stranger puzzles, harder choices, the end of the story"],
+      ["Expect", "Ancient ruins, mysterious trials, harder choices"],
       ["Adapted from", "Zork III: The Dungeon Master"],
       ["Narration", "AI voice"],
     ],
@@ -108,7 +108,7 @@ export const RYFT: Game = {
   blurb:
     "Our original mystery, set in a mansion that exists outside of time. Explore its rooms, combine what you find, and question the eccentric staff until the truth comes out.",
   facts: [
-    ["Expect", "Detective work, time travel, a butler in a cupboard"],
+    ["Expect", "Detective work, puzzles, a very odd household"],
     ["Story", "An original by Parley Games"],
     ["Narration", "Human voice cast"],
   ],

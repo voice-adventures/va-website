@@ -11,8 +11,8 @@ const COMMANDS = [
     then: "Take it, push it, read it, look under it. If you can think of it, try saying it.",
   },
   {
-    say: "Attack the troll with the sword",
-    then: "Pick your fights. Most things down here hit back.",
+    say: "Look around",
+    then: "Hear where you are and what’s nearby. Listen closely, because the details matter.",
   },
   {
     say: "Directions to the kitchen",
