@@ -15,6 +15,10 @@ const COMMANDS = [
     then: "Hear where you are and what’s nearby. Listen closely, because the details matter.",
   },
   {
+    say: "Attack it with the sword",
+    then: "Not everything down here is friendly. Pick your fights, because most things hit back.",
+  },
+  {
     say: "Directions to the kitchen",
     then: "The map draws itself as you explore. Name a place you’ve been and get the way back.",
   },
